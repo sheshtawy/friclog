@@ -1,0 +1,25 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm install *)",
+      "Bash(npx tsc *)",
+      "Bash(npm link *)",
+      "Bash(fric init *)",
+      "Bash(fric f *)",
+      "Bash(fric friction *)",
+      "Bash(fric i *)",
+      "Bash(fric idea *)",
+      "Bash(fric p *)",
+      "Bash(rm -rf ~/friclog)",
+      "Bash(fric w *)",
+      "Bash(fric list *)",
+      "Bash(fric review *)",
+      "Bash(fric search *)",
+      "Bash(fric completion *)",
+      "Bash(npm info *)",
+      "Bash(npm pack *)",
+      "Bash(git init *)",
+      "Bash(git remote *)"
+    ]
+  }
+}

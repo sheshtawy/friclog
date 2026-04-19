@@ -1,0 +1,59 @@
+{
+  "name": "friclog",
+  "version": "0.1.0",
+  "description": "Seamless CLI for capturing daily frictions, ideas, problems, and wins — with weekly review and Obsidian support",
+  "type": "module",
+  "bin": {
+    "fric": "./dist/cli.js",
+    "friclog": "./dist/cli.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsx src/cli.ts",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "npm run build"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "cli",
+    "journal",
+    "friction-log",
+    "obsidian",
+    "productivity",
+    "developer-experience",
+    "weekly-review"
+  ],
+  "author": "Hisham El-Sheshtawy <hisham.elsheshtawy@gmail.com>",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/sheshtawy/friclog.git"
+  },
+  "homepage": "https://github.com/sheshtawy/friclog#readme",
+  "bugs": {
+    "url": "https://github.com/sheshtawy/friclog/issues"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "chalk": "^5.3.0",
+    "cli-table3": "^0.6.3",
+    "commander": "^12.1.0",
+    "date-fns": "^3.6.0",
+    "globby": "^14.0.1",
+    "gray-matter": "^4.0.3",
+    "omelette": "^0.4.17"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.0",
+    "tsx": "^4.15.0",
+    "typescript": "^5.4.5",
+    "vitest": "^1.6.0"
+  }
+}
