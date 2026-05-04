@@ -16,6 +16,19 @@ export function buildWeekId(refDate: Date): string {
   return `${getYear(refDate)}-W${String(getISOWeek(refDate)).padStart(2, '0')}`;
 }
 
+export function buildRangeLabel(from: Date, to: Date, n: number, unit: 'day' | 'week'): string {
+  const plural = n !== 1 ? 's' : '';
+  return `Last ${n} ${unit}${plural} (${format(from, 'MMM d')}–${format(to, 'MMM d, yyyy')})`;
+}
+
+export function buildRangeFileName(to: Date, suffix: string): string {
+  return `${format(to, 'yyyy-MM-dd')}-last-${suffix}.md`;
+}
+
+export function buildRangeId(to: Date, suffix: string): string {
+  return `${format(to, 'yyyy-MM-dd')}-last-${suffix}`;
+}
+
 const CALLOUT: Record<EntryType, string> = {
   friction: 'danger',
   problem: 'warning',
@@ -38,9 +51,9 @@ function typeSection(type: EntryType, entries: Entry[]): string {
   return `## ${heading}\n\n${callouts}`;
 }
 
-export function buildReviewDocument(entries: Entry[], refDate: Date): string {
+export function buildReviewDocument(entries: Entry[], refDate: Date, opts?: { label?: string; id?: string }): string {
   const weekLabel = buildWeekLabel(refDate);
-  const week = buildWeekId(refDate);
+  const week = opts?.id ?? buildWeekId(refDate);
 
   const byType: Partial<Record<EntryType, Entry[]>> = {};
   for (const e of entries) {
@@ -66,7 +79,8 @@ export function buildReviewDocument(entries: Entry[], refDate: Date): string {
     .map(t => typeSection(t, byType[t]!))
     .join('\n\n');
 
-  const body = `# Weekly Review — ${weekLabel}
+  const reviewTitle = opts?.label ? `Review — ${opts.label}` : `Weekly Review — ${weekLabel}`;
+  const body = `# ${reviewTitle}
 
 > [!abstract] At a Glance · ${dateRange}
 > ${typeLine}

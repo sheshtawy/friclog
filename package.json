@@ -1,11 +1,11 @@
 {
   "name": "friclog",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Seamless CLI for capturing daily frictions, ideas, problems, and wins — with weekly review and Obsidian support",
   "type": "module",
   "bin": {
-    "fric": "./dist/cli.js",
-    "friclog": "./dist/cli.js"
+    "fric": "dist/cli.js",
+    "friclog": "dist/cli.js"
   },
   "scripts": {
     "build": "tsc",
@@ -32,7 +32,7 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/sheshtawy/friclog.git"
+    "url": "git+https://github.com/sheshtawy/friclog.git"
   },
   "homepage": "https://github.com/sheshtawy/friclog#readme",
   "bugs": {

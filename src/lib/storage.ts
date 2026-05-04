@@ -57,6 +57,20 @@ export async function readLastWeekEntries(config: Config): Promise<Entry[]> {
   return readWeekEntries(config, lastWeek);
 }
 
+export async function readLastNDaysEntries(config: Config, n: number, typeFilter?: EntryType): Promise<Entry[]> {
+  const to = new Date();
+  const from = new Date();
+  from.setDate(from.getDate() - n);
+  return readEntriesInRange(config, from, to, typeFilter);
+}
+
+export async function readLastNWeeksEntries(config: Config, n: number, typeFilter?: EntryType): Promise<Entry[]> {
+  const to = new Date();
+  const from = new Date();
+  from.setDate(from.getDate() - n * 7);
+  return readEntriesInRange(config, from, to, typeFilter);
+}
+
 export function writeReview(content: string, fileName: string, config: Config): string {
   const dir = reviewsDir(config);
   if (!existsSync(dir)) mkdirSync(dir, { recursive: true });

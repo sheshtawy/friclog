@@ -46,19 +46,23 @@ program
   .command('list')
   .description('List entries')
   .option('--week', 'Show this week instead of today')
+  .option('--days <n>', 'Show entries from the past N days', parseInt)
+  .option('--weeks <n>', 'Show entries from the past N weeks', parseInt)
   .option('-t, --type <type>', 'Filter by type: friction | idea | problem | win')
   .action(async (opts) => {
     const type = opts.type ? (TYPE_ALIASES[opts.type] ?? opts.type) : undefined;
-    await runList({ week: opts.week, type: type as EntryType | undefined });
+    await runList({ week: opts.week, days: opts.days, weeks: opts.weeks, type: type as EntryType | undefined });
   });
 
 program
   .command('review')
   .description('Generate weekly review')
   .option('--last-week', 'Review the previous week instead of current')
+  .option('--days <n>', 'Review the past N days', parseInt)
+  .option('--weeks <n>', 'Review the past N weeks', parseInt)
   .option('--open', 'Open the review in Obsidian after generating')
   .action(async (opts) => {
-    await runReview({ lastWeek: opts.lastWeek, open: opts.open });
+    await runReview({ lastWeek: opts.lastWeek, days: opts.days, weeks: opts.weeks, open: opts.open });
   });
 
 program
